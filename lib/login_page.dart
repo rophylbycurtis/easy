@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/gestures.dart';
 
 class LoginPage extends StatelessWidget {
   const LoginPage({super.key});
@@ -19,7 +20,7 @@ class LoginPage extends StatelessWidget {
                 Center(
                   child: Image.asset(
                     'assets/images/easylogo.png',
-                    height: 120,
+                    height: 140,
                   ),
                 ),
 
@@ -243,6 +244,54 @@ class LoginPage extends StatelessWidget {
                     ),
                   ),
                 ),
+
+                const SizedBox(height: 24),
+
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 24),
+                  child: RichText(
+                    textAlign: TextAlign.center,
+                    text: TextSpan(
+                      style: TextStyle(
+                        fontSize: 15,
+                        color: Colors.grey.shade600,
+                      ),
+                      children: [
+                        const TextSpan(
+                          text: 'By continuing you agree to our ',
+                        ),
+                        TextSpan(
+                          text: 'terms',
+                          style: const TextStyle(
+                            color: Colors.red,
+                            fontWeight: FontWeight.w500,
+                          ),
+                          recognizer: TapGestureRecognizer()
+                            ..onTap = () {
+                              // TODO: Open terms page
+                            },
+                        ),
+                        const TextSpan(
+                          text: ' and ',
+                        ),
+                        TextSpan(
+                          text: 'privacy policy',
+                          style: const TextStyle(
+                            color: Colors.red,
+                            fontWeight: FontWeight.w500,
+                          ),
+                          recognizer: TapGestureRecognizer()
+                            ..onTap = () {
+                              // TODO: Open privacy policy page
+                            },
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+
+                const SizedBox(height: 16),
+
 
 
               ],
