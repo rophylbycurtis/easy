@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/gestures.dart';
+import 'otp_page.dart';
 
 class LoginPage extends StatelessWidget {
-  const LoginPage({super.key});
+  LoginPage({super.key});
+
+  final TextEditingController phoneController = TextEditingController();
 
   @override
   Widget build(BuildContext context) {
@@ -68,23 +71,21 @@ class LoginPage extends StatelessWidget {
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 24),
                   child: TextField(
+                    controller: phoneController,
                     keyboardType: TextInputType.phone,
-
                     decoration: InputDecoration(
                       hintText: 'Enter phone number',
                       prefixIcon: const Icon(Icons.phone),
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(12),
                       ),
-
                       focusedBorder: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(12),
-                        borderSide: const BorderSide(
-                          width: 2,
-                        ),
+                        borderSide: const BorderSide(width: 2),
                       ),
                     ),
                   ),
+
                 ),
 
                 const SizedBox( height: 24,),
@@ -96,7 +97,21 @@ class LoginPage extends StatelessWidget {
                     height: 50,
                     child: ElevatedButton(
                       onPressed: () {
-                        //otp action
+                        final phone = phoneController.text.trim();
+
+                        if(phone.isEmpty) {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            const SnackBar(content: Text('Please enter phone number')),
+                          );
+                          return;
+                        }
+
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                              builder: (_) => OtpPage(phoneNumber: phone),
+                          ),
+                        );
                       },
 
                       style: ElevatedButton.styleFrom(
@@ -249,46 +264,53 @@ class LoginPage extends StatelessWidget {
 
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 24),
-                  child: RichText(
-                    textAlign: TextAlign.center,
-                    text: TextSpan(
-                      style: TextStyle(
-                        fontSize: 15,
-                        color: Colors.grey.shade600,
+                  child: Wrap(
+                    alignment: WrapAlignment.center,
+                    children: [
+                      Text(
+                        'By continuing you agree to our ',
+                        style: TextStyle(
+                          fontSize: 15,
+                          color: Colors.grey.shade600,
+                        ),
                       ),
-                      children: [
-                        const TextSpan(
-                          text: 'By continuing you agree to our ',
-                        ),
-                        TextSpan(
-                          text: 'terms',
-                          style: const TextStyle(
+                      InkWell(
+                        onTap: () {
+                          // TODO: Open terms page
+                        },
+                        child: const Text(
+                          'terms',
+                          style: TextStyle(
+                            fontSize: 15,
                             color: Colors.red,
                             fontWeight: FontWeight.w500,
                           ),
-                          recognizer: TapGestureRecognizer()
-                            ..onTap = () {
-                              // TODO: Open terms page
-                            },
                         ),
-                        const TextSpan(
-                          text: ' and ',
+                      ),
+                      Text(
+                        ' and ',
+                        style: TextStyle(
+                          fontSize: 15,
+                          color: Colors.grey.shade600,
                         ),
-                        TextSpan(
-                          text: 'privacy policy',
-                          style: const TextStyle(
+                      ),
+                      InkWell(
+                        onTap: () {
+                          // TODO: Open privacy policy page
+                        },
+                        child: const Text(
+                          'privacy policy',
+                          style: TextStyle(
+                            fontSize: 15,
                             color: Colors.red,
                             fontWeight: FontWeight.w500,
                           ),
-                          recognizer: TapGestureRecognizer()
-                            ..onTap = () {
-                              // TODO: Open privacy policy page
-                            },
                         ),
-                      ],
-                    ),
+                      ),
+                    ],
                   ),
                 ),
+
 
                 const SizedBox(height: 16),
 
