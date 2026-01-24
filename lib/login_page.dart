@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/gestures.dart';
 import 'otp_page.dart';
 
 class LoginPage extends StatelessWidget {
@@ -10,22 +9,35 @@ class LoginPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
-      body: SafeArea(
-        child: GestureDetector(
-          onTap: () => FocusScope.of(context).unfocus(),
-          child: SingleChildScrollView(
-            keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-            child: Column (
-              children: [
-                const SizedBox(height: 60,), //distance from top
+      extendBodyBehindAppBar: true,
+      backgroundColor: Colors.transparent,
 
-                Center(
-                  child: Image.asset(
-                    'assets/images/easylogo.png',
-                    height: 140,
+      body: Container(
+        decoration: const BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [
+              Color(0xFFFFF1F1),
+              Colors.white,
+            ]
+          ),
+        ),
+        child: SafeArea(
+          child: GestureDetector(
+            onTap: () => FocusScope.of(context).unfocus(),
+            child: SingleChildScrollView(
+              keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+              child: Column (
+                children: [
+                  const SizedBox(height: 60,), //distance from top
+
+                  Center(
+                    child: Image.asset(
+                      'assets/images/easylogo.png',
+                      height: 140,
+                    ),
                   ),
-                ),
 
                 const SizedBox(height: 20,), //logo and text separation
 
@@ -123,7 +135,7 @@ class LoginPage extends StatelessWidget {
                       ),
 
                       child: const Text(
-                        'get OTP',
+                        'Get OTP',
                         style: TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.w600,
@@ -260,7 +272,7 @@ class LoginPage extends StatelessWidget {
                   ),
                 ),
 
-                const SizedBox(height: 24),
+                const SizedBox(height: 30),
 
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 24),
@@ -270,7 +282,7 @@ class LoginPage extends StatelessWidget {
                       Text(
                         'By continuing you agree to our ',
                         style: TextStyle(
-                          fontSize: 15,
+                          fontSize: 13,
                           color: Colors.grey.shade600,
                         ),
                       ),
@@ -281,7 +293,7 @@ class LoginPage extends StatelessWidget {
                         child: const Text(
                           'terms',
                           style: TextStyle(
-                            fontSize: 15,
+                            fontSize: 13,
                             color: Colors.red,
                             fontWeight: FontWeight.w500,
                           ),
@@ -290,7 +302,7 @@ class LoginPage extends StatelessWidget {
                       Text(
                         ' and ',
                         style: TextStyle(
-                          fontSize: 15,
+                          fontSize: 13,
                           color: Colors.grey.shade600,
                         ),
                       ),
@@ -301,7 +313,7 @@ class LoginPage extends StatelessWidget {
                         child: const Text(
                           'privacy policy',
                           style: TextStyle(
-                            fontSize: 15,
+                            fontSize: 13,
                             color: Colors.red,
                             fontWeight: FontWeight.w500,
                           ),
@@ -320,6 +332,7 @@ class LoginPage extends StatelessWidget {
             ),
           ),
         ),
+      ),
       ),
     );
   }

@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 class OtpPage extends StatefulWidget {
   final String phoneNumber;
@@ -101,14 +102,19 @@ class _OtpPageState extends State<OtpPage>
           width: 60,
           height: 60,
           transform: Matrix4.identity()
-            ..scale(isFocused ? 1.05 : 1.0),
+            ..scaleByDouble(
+                isFocused ? 1.05 : 1.0,
+                isFocused ? 1.05 : 1.0,
+                1.0,
+                1.0,
+            ),
           decoration: BoxDecoration(
             color: Colors.grey.shade100,
             borderRadius: BorderRadius.circular(14),
             border: Border.all(
               color: isFocused
                   ? Colors.red
-                  : Colors.grey.shade300,
+                  : Colors.grey.shade400,
               width: isFocused ? 2 : 1,
             ),
             boxShadow: isFocused
@@ -167,16 +173,29 @@ class _OtpPageState extends State<OtpPage>
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      extendBodyBehindAppBar: true,
+      backgroundColor: Colors.transparent,
       appBar: AppBar(
         elevation: 0,
-        backgroundColor: Colors.white,
+        backgroundColor: Colors.transparent,
+        systemOverlayStyle: SystemUiOverlayStyle.dark,
         leading: IconButton(
           icon: const Icon(Icons.arrow_back, color: Colors.black),
           onPressed: () => Navigator.pop(context),
         ),
       ),
-      body: SafeArea(
+      body: Container(
+        decoration: const BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [
+              Color(0xFFFFF1F1),
+              Colors.white,
+            ],
+          ),
+        ),
+      child:SafeArea(
         child: GestureDetector(
           onTap: () => FocusScope.of(context).unfocus(),
           child: SingleChildScrollView(
@@ -189,20 +208,32 @@ class _OtpPageState extends State<OtpPage>
 
                 // Phone icon
                 Container(
-                  width: 96,
-                  height: 96,
+                  width: 120,
+                  height: 120,
                   decoration: BoxDecoration(
-                    color: Colors.red.shade50,
+                    color: Colors.grey.shade300,
                     shape: BoxShape.circle,
                   ),
                   child: const Icon(
                     Icons.phone_android,
-                    size: 44,
+                    size: 70,
                     color: Colors.red,
                   ),
                 ),
 
                 const SizedBox(height: 28),
+
+                const Text(
+                  'Verify OTP',
+                  style: TextStyle(
+                    fontSize: 25,
+                    color: Colors.black,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+
+
+                const SizedBox(height: 10),
 
                 const Text(
                   'Enter the 4-digit code sent to',
@@ -217,7 +248,7 @@ class _OtpPageState extends State<OtpPage>
                 Text(
                   widget.phoneNumber,
                   style: const TextStyle(
-                    fontSize: 18,
+                    fontSize: 15,
                     fontWeight: FontWeight.w600,
                   ),
                 ),
@@ -271,10 +302,10 @@ class _OtpPageState extends State<OtpPage>
                       strokeWidth: 2,
                     )
                         : const Text(
-                      'VERIFY',
+                      'VERIFY OTP',
                       style: TextStyle(
                         fontSize: 16,
-                        fontWeight: FontWeight.w700,
+                        fontWeight: FontWeight.w900,
                         color: Colors.white,
                       ),
                     ),
@@ -300,7 +331,7 @@ class _OtpPageState extends State<OtpPage>
                   ),
                 ),
 
-                const SizedBox(height: 32),
+                const SizedBox(height: 50),
 
                 RichText(
                   text: TextSpan(
@@ -325,11 +356,21 @@ class _OtpPageState extends State<OtpPage>
                   ),
                 ),
 
+                const SizedBox(height: 50,), //distance from top
+
+                Center(
+                  child: Image.asset(
+                    'assets/images/easylogo.png',
+                    height: 70,
+                  ),
+                ),
+
                 const SizedBox(height: 24),
               ],
             ),
           ),
         ),
+      ),
       ),
     );
   }
