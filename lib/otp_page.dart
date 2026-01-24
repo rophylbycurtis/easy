@@ -2,6 +2,7 @@ import 'dart:async';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'home_screen.dart';
 
 class OtpPage extends StatefulWidget {
   final String phoneNumber;
@@ -83,6 +84,16 @@ class _OtpPageState extends State<OtpPage>
         _isSuccess = true;
         _isVerifying = false;
       });
+
+      await Future.delayed(const Duration(milliseconds: 600));
+
+      if (!mounted) return;
+
+      Navigator.pushAndRemoveUntil(
+        context,
+        MaterialPageRoute(builder: (_) => const HomeScreen()),
+            (route) => false,
+      );
     } else {
       setState(() {
         _errorText = 'Invalid code. Please try again.';
@@ -90,6 +101,7 @@ class _OtpPageState extends State<OtpPage>
       });
     }
   }
+
 
   Widget _otpBox(int index) {
     return AnimatedBuilder(

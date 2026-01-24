@@ -20,7 +20,7 @@ class EasyCoachApp extends StatelessWidget {
         textTheme: GoogleFonts.poppinsTextTheme(),
         scaffoldBackgroundColor: Colors.white,
       ),
-      home: const SplashScreen(), // ✅ first screen on launch
+      home: const SplashScreen(), //  first screen on launch
     );
   }
 }
