@@ -3,6 +3,7 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'home_screen.dart';
+import 'package:iconsax/iconsax.dart';
 
 class OtpPage extends StatefulWidget {
   final String phoneNumber;
@@ -227,7 +228,7 @@ class _OtpPageState extends State<OtpPage>
                     shape: BoxShape.circle,
                   ),
                   child: const Icon(
-                    Icons.phone_android,
+                    Iconsax.mobile,
                     size: 70,
                     color: Colors.red,
                   ),

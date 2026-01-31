@@ -13,11 +13,17 @@ class _DashboardTabState extends State<DashboardTab> {
 
   String getGreeting() {
     final hour = DateTime.now().hour;
-    if (hour < 12) return 'Good morning';
-    if (hour < 17) return 'Good afternoon';
-    return 'Good evening';
+
+    if (hour < 12) {
+      return 'Good morning';
+    } else if (hour < 17) {
+      return 'Good afternoon';
+    } else {
+      return 'Good evening';
+    }
   }
 
+  /// 🌤️ Subtle background blobs
   Widget _subtleBackground() {
     return Stack(
       children: [
@@ -33,7 +39,7 @@ class _DashboardTabState extends State<DashboardTab> {
               shape: BoxShape.circle,
               gradient: RadialGradient(
                 colors: [
-                  Colors.red.withValues(alpha: 0.13),
+                  Colors.red.withValues(alpha: 0.12),
                   Colors.transparent,
                 ],
               ),
@@ -64,6 +70,21 @@ class _DashboardTabState extends State<DashboardTab> {
 
   @override
   Widget build(BuildContext context) {
+    final destinations = [
+      {
+        'city': 'Kisumu',
+        'image': 'assets/destinations/kisumu.jpg',
+      },
+      {
+        'city': 'Busia',
+        'image': 'assets/destinations/busia.jpg',
+      },
+      {
+        'city': 'Kitale',
+        'image': 'assets/destinations/kitale.jpg',
+      },
+    ];
+
     return Scaffold(
       backgroundColor: Colors.transparent,
       body: Stack(
@@ -72,11 +93,12 @@ class _DashboardTabState extends State<DashboardTab> {
 
           SafeArea(
             child: SingleChildScrollView(
-              padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
+              padding: const EdgeInsets.fromLTRB(16, 16, 16, 120),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  // Logo + notifications
+
+                  /// 🔹 Logo + Notification (Top Row)
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
@@ -84,19 +106,42 @@ class _DashboardTabState extends State<DashboardTab> {
                         'assets/images/easylogo2.png',
                         height: 30,
                       ),
-                      IconButton(
-                        icon: const Icon(Iconsax.notification),
-                        onPressed: () {},
+                      Stack(
+                        children: [
+                          IconButton(
+                            icon: const Icon(Iconsax.notification),
+                            onPressed: () {},
+                          ),
+                          Positioned(
+                            right: 6,
+                            top: 6,
+                            child: Container(
+                              padding: const EdgeInsets.all(4),
+                              decoration: const BoxDecoration(
+                                color: Colors.red,
+                                shape: BoxShape.circle,
+                              ),
+                              child: const Text(
+                                '3',
+                                style: TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 10,
+                                ),
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
                     ],
                   ),
 
-                  const SizedBox(height: 12),
+                  const SizedBox(height: 8),
 
+                  /// 🔹 Greeting
                   Text(
                     '${getGreeting()} Curtis',
                     style: const TextStyle(
-                      fontSize: 20,
+                      fontSize: 16,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
@@ -111,7 +156,7 @@ class _DashboardTabState extends State<DashboardTab> {
 
                   const SizedBox(height: 24),
 
-                  // 🔴 Booking Card (UNCHANGED)
+                  /// 🔹 Booking Card
                   Container(
                     padding: const EdgeInsets.all(16),
                     decoration: BoxDecoration(
@@ -119,7 +164,7 @@ class _DashboardTabState extends State<DashboardTab> {
                       borderRadius: BorderRadius.circular(20),
                       boxShadow: [
                         BoxShadow(
-                          color: Colors.black.withValues(alpha: 0.10),
+                          color: Colors.black.withValues(alpha: 0.08),
                           blurRadius: 12,
                           offset: const Offset(0, 6),
                         ),
@@ -153,8 +198,9 @@ class _DashboardTabState extends State<DashboardTab> {
                               shape: BoxShape.circle,
                             ),
                             child: const Icon(
-                              Icons.swap_vert,
+                              Iconsax.arrow_swap,
                               color: Colors.white,
+                              size: 20,
                             ),
                           ),
                         ),
@@ -174,15 +220,16 @@ class _DashboardTabState extends State<DashboardTab> {
                               context: context,
                               initialDate: DateTime.now(),
                               firstDate: DateTime.now(),
-                              lastDate:
-                              DateTime.now().add(const Duration(days: 365)),
+                              lastDate: DateTime.now()
+                                  .add(const Duration(days: 365)),
                             );
+
                             if (picked != null) {
                               setState(() => selectedDate = picked);
                             }
                           },
                           child: _inputField(
-                            icon: Icons.calendar_month,
+                            icon: Iconsax.calendar5,
                             hint: selectedDate == null
                                 ? 'Travel Date'
                                 : '${selectedDate!.day}/${selectedDate!.month}/${selectedDate!.year}',
@@ -196,17 +243,22 @@ class _DashboardTabState extends State<DashboardTab> {
                           width: double.infinity,
                           height: 50,
                           child: ElevatedButton.icon(
-                            onPressed: () {},
-                            icon:
-                            const Icon(Icons.search, color: Colors.white),
-                            label: const Text(
-                              'Search Buses',
-                              style: TextStyle(color: Colors.white),
-                            ),
                             style: ElevatedButton.styleFrom(
                               backgroundColor: Colors.red,
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(14),
+                              ),
+                              elevation: 0,
+                            ),
+                            onPressed: () {},
+                            icon: const Icon(Iconsax.search_normal,
+                                color: Colors.white),
+                            label: const Text(
+                              'Search Buses',
+                              style: TextStyle(
+                                color: Colors.white,
+                                fontSize: 15,
+                                fontWeight: FontWeight.w600,
                               ),
                             ),
                           ),
@@ -215,134 +267,41 @@ class _DashboardTabState extends State<DashboardTab> {
                     ),
                   ),
 
-                  const SizedBox(height: 28),
+                  const SizedBox(height: 30),
 
-                  // 🧭 Explore Section
-                  _exploreSection(
-                    title: 'Destinations From Nairobi',
-                    destinations: ['Kisumu', 'Mombasa', 'Eldoret'],
+                  /// 🔹 Destinations Section
+                  const Text(
+                    'Destinations From Nairobi',
+                    style: TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
 
-                  const SizedBox(height: 24),
+                  const SizedBox(height: 16),
 
-                  _exploreSection(
-                    title: 'Popular Routes',
-                    destinations: ['Nakuru', 'Kitale', 'Malaba'],
+                  SizedBox(
+                    height: 220,
+                    child: ListView(
+                      scrollDirection: Axis.horizontal,
+                      children: [
+                        ...destinations.map(
+                              (destination) => _destinationCard(
+                            destination['city']!,
+                            destination['image']!,
+                          ),
+                        ),
+
+                        /// 🔹 See More Card
+                        _seeMoreCard(),
+                      ],
+                    ),
                   ),
-                  const SizedBox(height: 60),
-
                 ],
               ),
             ),
           ),
         ],
-      ),
-    );
-  }
-
-  Widget _exploreSection({
-    required String title,
-    required List<String> destinations,
-  }) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          title,
-          style: const TextStyle(
-            fontSize: 16,
-            fontWeight: FontWeight.w600,
-          ),
-        ),
-        const SizedBox(height: 12),
-
-        SizedBox(
-          height: 150,
-          child: ListView(
-            scrollDirection: Axis.horizontal,
-            children: [
-              ...destinations.map(
-                    (city) => _destinationCard(city),
-              ),
-              _seeMoreCard(),
-            ],
-          ),
-        ),
-      ],
-    );
-  }
-
-  Widget _destinationCard(String city) {
-    return Container(
-      width: 140,
-      margin: const EdgeInsets.only(right: 12),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.08),
-            blurRadius: 8,
-            offset: const Offset(0, 4),
-          ),
-        ],
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Container(
-            height: 80,
-            decoration: BoxDecoration(
-              borderRadius:
-              const BorderRadius.vertical(top: Radius.circular(16)),
-              color: Colors.grey.shade300, // image placeholder
-            ),
-          ),
-          Padding(
-            padding: const EdgeInsets.all(10),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  city,
-                  style: const TextStyle(fontWeight: FontWeight.w600),
-                ),
-                const SizedBox(height: 4),
-                const Text(
-                  'Book now',
-                  style: TextStyle(
-                    fontSize: 12,
-                    color: Colors.red,
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _seeMoreCard() {
-    return Container(
-      width: 100,
-      margin: const EdgeInsets.only(right: 12),
-      decoration: BoxDecoration(
-        color: Colors.grey.shade200,
-        borderRadius: BorderRadius.circular(16),
-      ),
-      child: const Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(Icons.arrow_forward),
-            SizedBox(height: 4),
-            Text(
-              'See more',
-              style: TextStyle(fontSize: 12),
-            ),
-          ],
-        ),
       ),
     );
   }
@@ -362,6 +321,90 @@ class _DashboardTabState extends State<DashboardTab> {
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(14),
           borderSide: BorderSide.none,
+        ),
+      ),
+    );
+  }
+
+  Widget _destinationCard(String city, String imagePath) {
+    return Container(
+      width: 180,
+      margin: const EdgeInsets.only(right: 16),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(18),
+        color: Colors.white,
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.06),
+            blurRadius: 10,
+            offset: const Offset(0, 6),
+          ),
+        ],
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          ClipRRect(
+            borderRadius:
+            const BorderRadius.vertical(top: Radius.circular(18)),
+            child: Image.asset(
+              imagePath,
+              height: 130,
+              width: double.infinity,
+              fit: BoxFit.cover,
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.all(12),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  city,
+                  style: const TextStyle(
+                    fontWeight: FontWeight.bold,
+                    fontSize: 15,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                const Text(
+                  'Book now',
+                  style: TextStyle(
+                    color: Colors.red,
+                    fontSize: 12,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _seeMoreCard() {
+    return Container(
+      width: 140,
+      margin: const EdgeInsets.only(right: 16),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(18),
+        color: Colors.white,
+        border: Border.all(color: Colors.red.withValues(alpha: 0.3)),
+      ),
+      child: const Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(Icons.arrow_forward, color: Colors.red),
+            SizedBox(height: 6),
+            Text(
+              'See More',
+              style: TextStyle(
+                color: Colors.red,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ],
         ),
       ),
     );

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'otp_page.dart';
+import 'package:iconsax/iconsax.dart';
 
 class LoginPage extends StatelessWidget {
   LoginPage({super.key});
@@ -87,7 +88,7 @@ class LoginPage extends StatelessWidget {
                     keyboardType: TextInputType.phone,
                     decoration: InputDecoration(
                       hintText: 'Enter phone number',
-                      prefixIcon: const Icon(Icons.phone),
+                      prefixIcon: const Icon(Iconsax.call5),
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(12),
                       ),
