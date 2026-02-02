@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:iconsax/iconsax.dart';
+import 'package:easy_coach/bus_list_screen.dart';
 
 class DashboardTab extends StatefulWidget {
   const DashboardTab({super.key});
@@ -10,6 +11,10 @@ class DashboardTab extends StatefulWidget {
 
 class _DashboardTabState extends State<DashboardTab> {
   DateTime? selectedDate;
+
+  final TextEditingController departureController = TextEditingController();
+  final TextEditingController destinationController = TextEditingController();
+
 
   String getGreeting() {
     final hour = DateTime.now().hour;
@@ -183,6 +188,7 @@ class _DashboardTabState extends State<DashboardTab> {
                         const SizedBox(height: 16),
 
                         _inputField(
+                          controller: departureController,
                           icon: Icons.location_on_outlined,
                           hint: 'Select departure',
                         ),
@@ -208,6 +214,7 @@ class _DashboardTabState extends State<DashboardTab> {
                         const SizedBox(height: 12),
 
                         _inputField(
+                          controller: destinationController,
                           icon: Icons.location_on,
                           hint: 'Select destination',
                         ),
@@ -229,6 +236,7 @@ class _DashboardTabState extends State<DashboardTab> {
                             }
                           },
                           child: _inputField(
+                            controller: TextEditingController(),
                             icon: Iconsax.calendar5,
                             hint: selectedDate == null
                                 ? 'Travel Date'
@@ -250,7 +258,27 @@ class _DashboardTabState extends State<DashboardTab> {
                               ),
                               elevation: 0,
                             ),
-                            onPressed: () {},
+                            onPressed: () {
+                              if (departureController.text.isEmpty ||
+                                  destinationController.text.isEmpty ||
+                                  selectedDate == null) {
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  const SnackBar(content: Text("Please fill all fields")),
+                                );
+                                return;
+                              }
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (_) => BusListScreen(
+                                    departure: departureController.text,
+                                    destination: destinationController.text,
+                                    date: selectedDate!,
+                                  ),
+                                ),
+                              );
+
+                              },
                             icon: const Icon(Iconsax.search_normal,
                                 color: Colors.white),
                             label: const Text(
@@ -307,11 +335,13 @@ class _DashboardTabState extends State<DashboardTab> {
   }
 
   Widget _inputField({
+    required TextEditingController controller,
     required IconData icon,
     required String hint,
     bool enabled = true,
   }) {
     return TextField(
+      controller: controller,
       enabled: enabled,
       decoration: InputDecoration(
         hintText: hint,
